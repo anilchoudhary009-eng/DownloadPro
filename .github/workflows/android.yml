@@ -67,6 +67,44 @@ jobs:
           print("Buildozer stable Build Tools filter applied.")
           PY
 
+      - name: Prepare patched python-for-android
+        run: |
+          git clone --filter=blob:none --branch develop https://github.com/kivy/python-for-android.git .p4a
+          git -C .p4a checkout d2ee8c5
+          python - <<'PY'
+          from pathlib import Path
+
+          path = Path(".p4a/pythonforandroid/recipes/libthorvg/__init__.py")
+          source = path.read_text()
+          old = (
+              '            pattern = join(self.ctx.ndk.llvm_prebuilt_dir, "lib/clang/*/lib/linux", lib_arch)\n'
+              '            clang_lib_dir = glob(pattern)[0]\n'
+              '            libomp = join(clang_lib_dir, "libomp.so")\n'
+          )
+          new = (
+              '            ndk_dir = self.ctx.ndk.llvm_prebuilt_dir\n'
+              '            patterns = (\n'
+              '                join(ndk_dir, "lib/clang/*/lib/linux", lib_arch, "libomp.so"),\n'
+              '                join(ndk_dir, "lib/clang/*/lib", lib_arch, "libomp.so"),\n'
+              '            )\n'
+              '            libomp_matches = [match for pattern in patterns for match in glob(pattern)]\n'
+              '            if not libomp_matches:\n'
+              '                libomp_matches = [\n'
+              '                    match for match in glob(join(ndk_dir, "**", "libomp.so"), recursive=True)\n'
+              '                    if f"/{lib_arch}/" in match\n'
+              '                ]\n'
+              '            if not libomp_matches:\n'
+              '                raise RuntimeError(\n'
+              '                    f"No libomp.so found under NDK LLVM directory: {ndk_dir}"\n'
+              '                )\n'
+              '            libomp = libomp_matches[0]\n'
+          )
+          if old not in source:
+              raise SystemExit("libthorvg libomp source pattern not found")
+          path.write_text(source.replace(old, new, 1))
+          print("Patched libthorvg to locate libomp.so across NDK layouts.")
+          PY
+
       - name: Build APK
         run: |
           buildozer -v android debug

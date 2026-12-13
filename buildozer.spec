@@ -18,10 +18,11 @@ fullscreen = 0
 
 p4a.branch = develop
 p4a.commit = d2ee8c5
+p4a.source_dir = .p4a
 
 android.api = 35
 android.minapi = 23
-android.ndk = 25b
+android.ndk = 27b
 android.archs = arm64-v8a, armeabi-v7a
 
 android.permissions = INTERNET
