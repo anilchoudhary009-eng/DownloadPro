@@ -16,7 +16,8 @@ requirements = python3==3.11.5,hostpython3==3.11.5,kivy
 orientation = portrait
 fullscreen = 0
 
-p4a.branch = master
+p4a.branch = develop
+p4a.commit = d2ee8c5
 
 android.api = 35
 android.minapi = 23
