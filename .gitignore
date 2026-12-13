@@ -1,5 +1,0 @@
-bin/
-.buildozer/
-__pycache__/
-*.pyc
-*.part
