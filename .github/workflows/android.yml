@@ -67,9 +67,13 @@ jobs:
           print("Buildozer stable Build Tools filter applied.")
           PY
 
-      - name: Build debug APK
+           - name: Clean old Android build
         run: |
-          buildozer android debug
+          buildozer android clean
+
+      - name: Build APK
+        run: |
+          buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
