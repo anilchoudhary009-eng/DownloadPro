@@ -20,6 +20,7 @@ from kivy.uix.button import Button
 from kivy.uix.progressbar import ProgressBar
 from kivy.uix.popup import Popup
 from kivy.utils import platform
+from kivy.core.audio import SoundLoader
 
 APP_BG = (0.035, 0.055, 0.10, 1)
 PANEL = (0.075, 0.105, 0.17, 1)
@@ -124,8 +125,13 @@ class DownloadProRoot(BoxLayout):
         active_scroll = ScrollView(size_hint_y=0.40, do_scroll_x=False)
         active_scroll.add_widget(self.active_box)
         self.add_widget(active_scroll)
+self.completion_sound = SoundLoader.load(
+    "download_complete.wav"
+)
+if self.completion_sound:
+    self.completion_sound.play()
 
-        row = BoxLayout(size_hint_y=None, height=dp(30))
+row = BoxLayout(size_hint_y=None, height=dp(30))
         row.add_widget(Label(text="[b]Downloaded files[/b]", markup=True, color=WHITE,
                              font_size="16sp", halign="left", valign="middle"))
         row.add_widget(self.make_button("Refresh", (0.15, 0.22, 0.34, 1), self.refresh_history,
