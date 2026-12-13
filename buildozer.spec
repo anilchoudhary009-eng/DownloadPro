@@ -4,7 +4,7 @@
 title = DownloadPro
 package.name = downloadpro
 package.domain = com.downloadpro
-
+p4a.branch = master
 source.dir = .
 source.include_exts = py,png,jpg,jpeg,kv,json,txt
 
