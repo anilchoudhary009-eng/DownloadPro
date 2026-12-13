@@ -1,3 +1,4 @@
+
 name: Build DownloadPro Android APK
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,9 +34,42 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           pip install "cython==0.29.34" buildozer
 
+      - name: Fix Buildozer SDK version selection
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import buildozer.targets.android as android
+
+          path = Path(android.__file__)
+          source = path.read_text()
+
+          pattern = (
+              r'(?m)^(\s*)version = package_name\.split\(\' ;\'\)\[1\]'
+          )
+
+          # Patch the exact package parsing block.
+          old = "version = package_name.split(';')[1]\n"
+          new = (
+              "version = package_name.split(';')[1]\n"
+              "            if not re.fullmatch(r'\\d+\\.\\d+\\.\\d+', version):\n"
+              "                continue\n"
+          )
+
+          if new not in source:
+              if old not in source:
+                  raise SystemExit("Buildozer source pattern not found")
+              if "import re\n" not in source:
+                  source = "import re\n" + source
+              source = source.replace(old, new, 1)
+              path.write_text(source)
+
+          print("Buildozer stable Build Tools filter applied.")
+          PY
+
       - name: Build debug APK
         run: |
-          yes | buildozer android debug
+          buildozer android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
