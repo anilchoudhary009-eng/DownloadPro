@@ -82,7 +82,9 @@ class DownloadProRoot(BoxLayout):
         brand.add_widget(Label(text="FAST  •  SIMPLE  •  PRIVATE", color=MUTED,
                                font_size="9sp", halign="left", valign="middle"))
         header.add_widget(brand)
-        header.add_widget(Label(text="⬇", color=ACCENT, font_size="32sp", size_hint_x=None, width=dp(42)))
+        header.add_widget(self.make_button("About", (0.15, 0.22, 0.34, 1), self.show_about,
+                                            width=dp(70), height=dp(34), font_size="11sp"))
+        header.add_widget(Label(text="⬇", color=ACCENT, font_size="32sp", size_hint_x=None, width=dp(30)))
         self.add_widget(header)
 
         self.add_widget(Label(text="Download files from links you are allowed to access.",
@@ -155,6 +157,12 @@ class DownloadProRoot(BoxLayout):
         popup = Popup(title=title, content=content, size_hint=(0.88, None), height=dp(190))
         content.add_widget(self.make_button("OK", ACCENT, popup.dismiss))
         popup.open()
+
+    def show_about(self):
+        self.show_message(
+            "About DownloadPro",
+            "DownloadPro\\nVersion 1.0.0\\n\\nDeveloped by Anil Kumar\\n© 2026 Anil Kumar. All Rights Reserved.\\nMade with love in India."
+        )
 
     def open_website(self):
         url = self.url_input.text.strip()
