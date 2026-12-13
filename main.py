@@ -71,6 +71,7 @@ class DownloadProRoot(BoxLayout):
         self.tasks = []
         self.download_dir = os.path.join(App.get_running_app().user_data_dir, "downloads")
         os.makedirs(self.download_dir, exist_ok=True)
+        self.completion_sound = SoundLoader.load("download_complete.wav")
         Window.clearcolor = APP_BG
         self.build_ui()
         self.refresh_history()
@@ -125,13 +126,8 @@ class DownloadProRoot(BoxLayout):
         active_scroll = ScrollView(size_hint_y=0.40, do_scroll_x=False)
         active_scroll.add_widget(self.active_box)
         self.add_widget(active_scroll)
-self.completion_sound = SoundLoader.load(
-    "download_complete.wav"
-)
-if self.completion_sound:
-    self.completion_sound.play()
 
-row = BoxLayout(size_hint_y=None, height=dp(30))
+        row = BoxLayout(size_hint_y=None, height=dp(30))
         row.add_widget(Label(text="[b]Downloaded files[/b]", markup=True, color=WHITE,
                              font_size="16sp", halign="left", valign="middle"))
         row.add_widget(self.make_button("Refresh", (0.15, 0.22, 0.34, 1), self.refresh_history,
@@ -252,6 +248,8 @@ row = BoxLayout(size_hint_y=None, height=dp(30))
                     info.text = f"App storage only: {task.error[:55]}"
                 else:
                     info.text = f"Saved • {nice_size(task.received)}"
+                if getattr(self, "completion_sound", None):
+                    self.completion_sound.play()
             elif task.status == "Failed":
                 info.text = task.error[:90] if hasattr(task, "error") else "Download failed"
             self.refresh_history()

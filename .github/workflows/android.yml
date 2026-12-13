@@ -67,7 +67,7 @@ jobs:
           print("Buildozer stable Build Tools filter applied.")
           PY
 
-                - name: Clean old Android build
+      - name: Clean old Android build
         run: |
           buildozer android clean
 
