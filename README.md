@@ -7,12 +7,14 @@ A starter Android download manager built with Python + Kivy.
 - Open a website in the device browser, then paste an allowed direct file link.
 - Show active download progress and downloaded file history.
 - Cancel an active download.
-- Store downloads in the app's private storage directory.
+- Publish completed downloads to the shared `Download/DownloadPro` folder using Android MediaStore (Android 10+).
+- Keep a private app copy as a fallback if public export fails.
 
 ## Important limitations in this first version
 - Website pages are opened in the external browser. The app does not scrape websites or bypass logins, DRM, paywalls, or platform restrictions.
 - Pause/resume, background downloads, Android notification controls, and exporting files to the public Downloads folder are not included yet.
-- Downloads are app-private; uninstalling the app removes its private files.
+- Public files published through MediaStore remain visible in File Manager; the app also keeps a private working copy.
+- This project targets Android 10 (API 29) and newer to use the modern Downloads collection without broad storage permissions.
 - Test with files you own or are authorized to download.
 
 ## Build locally
